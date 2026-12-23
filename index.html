@@ -732,8 +732,8 @@ function placas(){const meu=S.a.length===S.b.length,f=T[foe()],eu=T[S.me];
   for(const[id,t,b]of[['pa',eu,meu],['pb',f,!meu]]){const[n,k]=b?t.bat[M.bat]:t.gol,e=$(id);e.classList.toggle('bate',b);e.setAttribute('aria-label',`${b?'Batedor':'Goleiro'}: ${n}, número ${k}`);e.innerHTML=flag(t.i)+`<b>${k}</b><span class="l">${n}</span><span class="c">${curto(n)}</span>`}}
 const toShot=v=>({x:(v[0]*2-1)*4.36,y:.12+v[1]*2.9,pw:v[2]});
 // segundos que a bolinha leva para cruzar o medidor: cai a cada fase e a cada cobrança
-// altura e força têm trilho mais curto que o do lado: sem o RITMO, no mesmo tempo, elas pareceriam lentas
-const RITMO=[1,.58,.62],sweep=i=>dif('bola')*RITMO[i]*.96**Math.min(5,S.a.length);
+// RITMO: quanto do tempo de DIF.bola cada medidor usa (lado, altura, força)
+const RITMO=[.68,.58,.62],sweep=i=>dif('bola')*RITMO[i]*.96**Math.min(5,S.a.length);
 const speed=pw=>lerp(14,36,pw); // m/s: de 50 a 130 km/h
 function shoot(v){
   let{x,y,pw}=toShot(v);
